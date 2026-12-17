@@ -34,3 +34,20 @@ print("Dev → Test → Prod, no manual steps")
 # META   "language": "python",
 # META   "language_group": "synapse_pyspark"
 # META }
+
+# CELL ********************
+
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.appName("ChristmasGreeting").getOrCreate()
+
+# Create a small DataFrame and print a festive message from it
+df = spark.createDataFrame([("Merry Christmas from PySpark! 🎄",)], ["message"])
+print(df.first()["message"])
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
