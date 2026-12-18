@@ -11,16 +11,19 @@ deployment work.
 1. Keep the repository prebuilt; do not scaffold seven files live.
 2. Confirm the fixture commands in the README run locally.
 3. Configure no customer identifiers in the demo repository.
-4. If showing a real deployment, configure the protected `production` GitHub
-   Environment separately and confirm the service principal secret is current.
+4. If showing real deployments, configure the protected `test` and `production`
+   GitHub Environments separately. Confirm their workspace variables and service
+   principal secrets are correct, and that deployment branch restrictions are set.
 5. Recheck the preview and known-issue links in `docs/known-issues.md`.
 
 ## Walkthrough
 
 ### 1. Show the five-minute path
 
-Open the README and explain the developer's normal loop: change a Fabric item, ask
-Copilot to prepare the review, open a PR, and let required checks handle the rest.
+Open the README and explain the promotion path: author in the Dev workspace
+connected to `develop`, open a PR from `develop` to `test`, then open a PR from
+`test` to `main` to promote reviewed changes to Prod. GitHub Actions deploys the
+`test` and `main` branches to their corresponding workspaces.
 
 ### 2. Demonstrate Fabric-aware review
 
@@ -56,15 +59,19 @@ conflict, while a same-item conflict stops for a human decision.
 
 ### 4. Explain deployment rather than creating credentials
 
-Open `.github/workflows/deploy-prod.yml`. Point out:
+Open `.github/workflows/deploy-test.yml` and `.github/workflows/deploy-prod.yml`.
+Point out:
 
-- `main` is the only production source.
-- the protected environment holds the client secret;
+- `test` is the source for Test, while `main` is the source for Prod;
+- the protected `test` and `production` GitHub Environments hold their
+  environment-specific configuration and client secret;
 - the workflow calls tested scripts rather than embedding deployment logic;
-- the Variable Library active value set is verified after deployment;
-- deployment concurrency prevents overlapping production writes.
+- the Variable Library active value set is selected and verified when configured;
+- deployment concurrency prevents overlapping writes to the same environment.
 
-Do not create an Entra application or secret during the customer call.
+Do not create an Entra application or secret during the customer call. For a live
+demo, configure the Test environment with the `TEST` value set and Prod with `PROD`
+when the Variable Library is in use.
 
 ### 5. Show enforcement
 
@@ -72,7 +79,9 @@ Open the PR template and `validate-pr.yml`. Explain the boundary:
 
 - Copilot drafts and reviews;
 - the template gathers Fabric context;
-- Actions and repository rules block incomplete changes.
+- Actions run the validation checks;
+- repository branch rules must require those checks, reviews, and the intended
+  promotion flow before merges to `test` and `main`.
 
 ### 6. Close on the customer goal
 

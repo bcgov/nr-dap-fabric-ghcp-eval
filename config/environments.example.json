@@ -1,14 +1,19 @@
 {
-  "nonprod": {
+  "dev": {
     "branch": "develop",
-    "workspaceName": "<PROJECT>_NonProd",
+    "workspaceName": "<PROJECT>_Dev",
+    "variableLibraryName": "EnvironmentConfig"
+  },
+  "test": {
+    "branch": "test",
+    "workspaceName": "<PROJECT>_Test",
     "variableLibraryName": "EnvironmentConfig",
-    "activeValueSetName": "nonprod"
+    "activeValueSetName": "TEST"
   },
   "prod": {
     "branch": "main",
     "workspaceName": "<PROJECT>_Prod",
     "variableLibraryName": "EnvironmentConfig",
-    "activeValueSetName": "prod"
+    "activeValueSetName": "PROD"
   }
 }
