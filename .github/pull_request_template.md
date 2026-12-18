@@ -2,7 +2,7 @@
 
 **Items changed:** <!-- Example: LoadCustomers.CopyJob, PrepareSales.Notebook -->
 
-**Target:** <!-- NonProd only, or release to Prod -->
+**Target:** <!-- develop → test and test → main -->
 
 **Why:** <!-- One or two sentences -->
 

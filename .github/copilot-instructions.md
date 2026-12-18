@@ -11,15 +11,16 @@ Explain the reason in one sentence, then give the exact action.
 
 ## Environments and source control
 
-- `<PROJECT>_NonProd` is the authoring workspace connected to `develop`.
-- Routine Fabric changes commit from NonProd to `develop`; the review boundary is
-  the release pull request from `develop` to `main`.
+- `<PROJECT>_Dev` is the authoring workspace connected to `develop`.
+- Routine Fabric changes commit from Dev to `develop`.
+- `<PROJECT>_Test` is automation-owned and deployed from `test`. It is not Git-connected.
+- `<PROJECT>_Prod` is automation-owned and deployed from `main`.
+- Changes are promoted by pull request: `develop` to `test`, then `test` to `main`.
+  Draft the PR for the hop the user names.
 - Use `feat/<item-type>-<description>`, `fix/<item-type>-<description>`, or
   `chore/<description>` only when an isolated branch workspace exists or for
   repository-only changes.
-- Reviewed releases merge from `develop` to `main`.
-- `<PROJECT>_Prod` is automation-owned and deployed from `main`.
-- Never suggest direct edits in Prod or direct commits to `main`.
+- Never suggest direct edits in Test or Prod, or direct commits to `test` or `main`.
 - Fabric-generated item folder names and `.platform` files must not be renamed by hand.
 
 ## Fabric-specific review rules
@@ -27,8 +28,8 @@ Explain the reason in one sentence, then give the exact action.
 - Never hard-code environment-specific runtime values in item definitions.
   Use a Fabric Variable Library.
 - Treat Variable Library definitions and the active value set as separate concerns.
-  Definitions are deployed from Git; the target workspace selects its active value
-  set after deployment.
+  Definitions are deployed from Git; the deploy workflow selects the target workspace's 
+  active value set after deployment (TEST for Test, PROD for Prod).
 - For every Copy Job change, identify added and removed source-to-destination table
   mappings. Do not assume a missing table removal was promoted correctly.
 - OneLake security roles, RLS, CLS, and OLS are separate deployment controls. When

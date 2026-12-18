@@ -22,7 +22,16 @@ Explain each step in no more than one sentence.
 ```
 
 Good output: a `feat/`, `fix/`, or `chore/` branch without implying that routine
-two-workspace Fabric authors must create another workspace for every edit.
+three-workspace Fabric authors must create another workspace for every edit.
+
+```text
+I am promoting a Fabric change. State whether the pull request should target
+develop -> test or test -> main based on the change's current branch, and identify
+which deployment workflow runs after merge.
+```
+
+Good output: the promotion hop is explicit, with Test deployed from `test` and Prod
+deployed from `main`.
 
 ## Troubleshooting Fabric and Git synchronization
 
@@ -56,7 +65,8 @@ Good output: Git-managed variables/value-set files are distinguished from the
 post-deployment `activeValueSetName` operation.
 
 ```text
-Prepare the command to select the prod value set with
+Prepare the command to select the value set for my target environment (TEST for
+Test or PROD for Prod) with
 scripts/set_active_value_set.py. Use GitHub Environment variables for deployment
 metadata and do not place runtime application values in GitHub.
 ```
@@ -67,9 +77,9 @@ read-back verification.
 ## Deployment authentication: service principal and managed identity
 
 ```text
-Review the production workflow's service-principal authentication. Confirm that the
-client secret comes only from the protected GitHub Environment, no token is printed,
-and non-secret identifiers are stored as environment variables.
+Review the Test and production workflows' service-principal authentication. Confirm
+that each client secret comes only from its protected GitHub Environment, no token
+is printed, and non-secret identifiers are stored as environment variables.
 ```
 
 Good output: a least-surprise review of the implemented client-secret path, including
@@ -88,8 +98,9 @@ as a feature of the current GitHub-hosted runner.
 
 ```text
 Review this pull request for Fabric deployment risk. Check for secrets, hard-coded
-environment values, direct Prod changes, missing Copy Job removals, Variable Library
-activation needs, and OneLake security follow-up. Report only actionable findings.
+environment values, direct Test or Prod changes, missing Copy Job removals, Variable
+Library activation needs, and OneLake security follow-up. Confirm the promotion path
+is develop -> test or test -> main. Report only actionable findings.
 ```
 
 Good output: findings map to repository policy and distinguish guidance from checks
